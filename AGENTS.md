@@ -18,6 +18,15 @@ Modules in `loggair/`: `settings.py` (`Settings`, `Overrides`, the resolver), `c
 (config-file layers), `null_logger.py`, `track.py` (`@track` / `@spy`, level `TRAIL`) and
 `__main__.py` (the read-only diagnostic: `python -m loggair`, also the `loggair` console script).
 
+Native Rust twin in `rust/` (`0.3.0`, Rust >= 1.80, guide `docs/rust.md`, record "Native Rust
+implementation under `rust/` shares on-disk and wire contracts"): `rust/Cargo.toml` holds
+`rust/loggair` (`src/{settings,config,discovery,format,rotation,context,alerts,signals,intercept,core,track,lib}.rs`
+plus the diagnostic binary `src/bin/loggair.rs`, runnable examples in `examples/` and integration
+suites in `tests/`) and `rust/loggair-macros` (`#[track]` / `#[spy]`). Both implementations share
+`loggair.example.yaml`, `docs/configuration.md` (`rust/loggair/tests/test_settings_and_config.rs`
+pins `DOCUMENTED_SETTINGS` to both, mirroring `tests/test_settings.py`), archive filenames, and
+JSON schemas; keep new settings and behaviour in lockstep across Python and Rust.
+
 Every config key is in `loggair.example.yaml` and the settings table of `docs/configuration.md`. In
 this workspace `~/.config/loggair/config.yaml` sets `log_dir: ~/logs`: debug a local run from
 `~/logs`, not `./logs`.
@@ -259,3 +268,6 @@ Pins (`::name`) are in `tests/test_track.py`.
 - Tests mock `HOME` and `XDG_CONFIG_HOME`. The autouse `conftest.py` fixture calls the public
   `reset_logging()` (the full teardown: it also restores `warnings.showwarning`, the stdlib root
   handler and the `BaseProcess.__init__` patch), not just `LoggingState.reset()`.
+- Rust quality gates (run alongside the Python gates whenever `rust/` or shared settings/docs change):
+  `cd rust && cargo fmt --all -- --check && cargo clippy --all-targets --all-features -- -D warnings && cargo test --all-features && cargo test && RUSTDOCFLAGS="-D warnings" cargo doc --no-deps --all-features`,
+  plus running `cargo run --example mp_demo` and `cargo run --example track_demo`.

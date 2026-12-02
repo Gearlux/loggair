@@ -13,9 +13,10 @@ Highest priority first:
 1. **Keyword arguments** to `configure_logging()`
 2. **Environment variables** prefixed `LOGGAIR_`
 3. **`loggair.yaml`** (or `loggair.yml`) in the working directory
-4. **`pyproject.toml`** in the working directory, table `[tool.loggair]`
-5. **The user config** `~/.config/loggair/config.yaml` (under `$XDG_CONFIG_HOME` when set)
-6. **Defaults**
+4. **`Cargo.toml`** in the working directory, table `[package.metadata.loggair]` or `[workspace.metadata.loggair]` (Rust crate — see the [Rust guide](rust.md))
+5. **`pyproject.toml`** in the working directory, table `[tool.loggair]`
+6. **The user config** `~/.config/loggair/config.yaml` (under `$XDG_CONFIG_HOME` when set)
+7. **Defaults**
 
 Resolution is **presence-based**: falsy-but-valid values win over defaults, so
 `rotation_on_startup: false` or `retention: 0` in any config file are honored. An

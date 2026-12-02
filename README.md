@@ -14,9 +14,10 @@ environment variable, or a keyword argument.
 ```bash
 pip install loggair                     # depends on loguru and pyyaml only
 pip install "loggair[alerts]"           # + Slack/Teams/email alerting via apprise
+cargo add loggair                       # native Rust crate (see the Rust guide)
 ```
 
-Python 3.12 or newer.
+Python 3.12+ or Rust 1.80+.
 
 ## Quick start
 
@@ -180,6 +181,7 @@ is safe beside a live run. `--json` emits the report for scripts; inside
 | [Configuration reference][configuration] | Every setting and where it can be set; per-logger levels, coloring, formats, runtime changes, introspection, the diagnostic |
 | [Operations guide][operations] | Ranks and worker files, rotation and retention, JSON output, alerting, interception modes, experiment context, embedding and teardown |
 | [Call tracing][tracing] | `@track` and `@spy`, the `TRAIL` level, class decoration, inherited methods, parameter rendering, cost |
+| [Rust guide][rust] | Native Rust crate (`loggair` + `#[track]`/`#[spy]`), `Cargo.toml` metadata, `log`/`tracing` interception |
 | [`loggair.example.yaml`][example-yaml] | Every key with its default, its environment variable and a comment |
 | [Architecture decisions][architecture] | Why it is built this way: rotation ownership, computed sink floors, signal handling, the tracing descriptor |
 | [Rationale][rationale] | How Loggair compares with stdlib `logging`, Loguru alone and framework loggers |
@@ -204,6 +206,7 @@ is safe beside a live run. `--json` emits the report for scripts; inside
 [alerts]: https://github.com/Gearlux/loggair/blob/main/docs/operations.md#alerting
 [interception]: https://github.com/Gearlux/loggair/blob/main/docs/operations.md#interception-modes
 [tracing]: https://github.com/Gearlux/loggair/blob/main/docs/tracing.md
+[rust]: https://github.com/Gearlux/loggair/blob/main/docs/rust.md
 [example-yaml]: https://github.com/Gearlux/loggair/blob/main/loggair.example.yaml
 [architecture]: https://github.com/Gearlux/loggair/blob/main/docs/architecture.md
 [rationale]: https://github.com/Gearlux/loggair/blob/main/RATIONALE.md

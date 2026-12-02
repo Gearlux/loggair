@@ -1,0 +1,10 @@
+# Standalone Cargo workspace for `loggair` (library, diagnostic CLI, and proc-macros).
+# Used when `loggair` is cloned and tested on its own (`cd rust && cargo test --all-features`);
+# inside a multi-project workspace, the root `Cargo.toml` includes both member crates directly.
+
+[workspace]
+resolver = "2"
+members = [
+    "loggair",
+    "loggair-macros",
+]

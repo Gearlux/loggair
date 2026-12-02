@@ -143,3 +143,56 @@ jobs:
             "$nb"
         done
 
+  rust-quality-gates:
+    name: Rust Quality Gates
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7
+    - name: Ensure rustfmt and clippy
+      run: rustup component add rustfmt clippy
+    - name: Run Rustfmt (rust)
+      working-directory: rust
+      run: cargo fmt --all -- --check
+    - name: Run Clippy (rust)
+      working-directory: rust
+      run: |
+        cargo clippy --all-targets --all-features -- -D warnings
+        cargo clippy --all-targets -- -D warnings
+    - name: Run Rustdoc (rust)
+      working-directory: rust
+      env:
+        RUSTDOCFLAGS: -D warnings
+      run: cargo doc --no-deps --all-features
+
+  rust-tests:
+    name: Rust Tests
+    needs: [rust-quality-gates]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+    - uses: actions/checkout@v7
+    - name: Run Cargo Tests (rust)
+      working-directory: rust
+      run: |
+        cargo test --all-features
+        cargo test
+
+  rust-examples:
+    name: Rust Examples
+    needs: [rust-tests]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+    - uses: actions/checkout@v7
+    - name: Verify Rust Examples (rust)
+      working-directory: rust
+      run: |
+        for f in examples/*.rs */examples/*.rs; do
+          if [ -f "$f" ]; then
+            ex="$(basename "$f" .rs)"
+            echo "Verifying Rust example $ex ($f)..."
+            cargo run --all-features --example "$ex"
+          fi
+        done
+
+

@@ -954,3 +954,51 @@ log.warning("the first message")       # Loggair starts here; `caught` receives 
 
 Which sinks Loggair adds: a new one records its id in `LoggingState` and `_remove_own_sinks` removes it. Never a bare
 `logger.remove()` outside `reset_logging()`, and never remove id 0 while `LOGURU_AUTOINIT` is off.
+
+---
+
+## Native Rust implementation under `rust/` shares on-disk and wire contracts (2026-12-01)
+
+### Context
+
+A Rust consumer — or a mixed Python and Rust job sharing one log directory — needs the same rank-aware sinks, configuration hierarchy, rotation rules, JSON lines, and call tracing without embedding a Python interpreter or duplicating configuration files. At the same time, keeping Rust sources at the repository root would collide with Python's `<project>/tests/` and `<project>/examples/` folders, which both `pytest` and `cargo` auto-discover.
+
+### Decision
+
+The native Rust implementation lives in `rust/` (`rust/Cargo.toml` holding `rust/loggair` and the proc-macro crate `rust/loggair-macros`), leaving the Python package layout untouched while allowing both standalone Cargo builds (`cd rust && cargo test --all-features`) and multi-project Cargo workspace builds.
+
+Three design choices preserve parity without coupling:
+
+- **Shared on-disk and wire formats:** Rust `loggair` compiles Loguru's `<green>{time:...}</green>` format templates directly (failing fast on malformed color tags), reads `loggair.yaml` / `Cargo.toml` (`[package.metadata.loggair]`) / `pyproject.toml` (`[tool.loggair]`) / `~/.config/loggair/config.yaml` and `LOGGAIR_*` env vars, writes identical startup (`YYYY-MM-DD_HH-MM-SS`) and runtime (`..._ffffff`) archive names, and emits the same `serialize: true` JSON-lines and `loggair --json` diagnostic schemas.
+- **Lock-free hot path:** engine state and experiment context sit in `ArcSwap` snapshots alongside `MIN_SINK_FLOOR: AtomicU8` and `GENERATION: AtomicU64`, so filtered-out calls and disabled `#[track]` / `#[spy]` wrappers cost only atomic loads (~0.5 ns) and never lock per record.
+- **3-tier autoref specialization (`SpyRender`) for `#[spy]`:** `(&&SpyWrap(&arg)).__loggair_spy_render(multiline)` resolves `T: SpyRender` to its YAML configuration document, falls back to `T: Debug` (`{:?}`), and falls back to `<TypeName>` for non-`Debug` types — so `#[spy]` imposes no trait bounds on user signatures and `loggair` carries zero dependency on any configuration framework.
+
+### Consequences
+
+- Python and Rust processes in one distributed job share `LOGGAIR_SCRIPT_NAME`, `RANK`, `NO_COLOR`, and `retention` purges safely.
+- Adding a setting requires updating both `loggair/settings.py` and `rust/loggair/src/settings.rs` (`DOCUMENTED_SETTINGS`), both pinned against `loggair.example.yaml` and `docs/configuration.md`.
+- `#[track]` and `#[spy]` instrument `async fn` across `.await` via a pinned `Future` wrapper (`TracedFuture`), measuring real completion latency rather than future construction.
+
+### Example
+
+```rust
+use loggair::{get_logger, info, spy, Logger, SpyRender};
+
+static LOGGER: Logger = get_logger(module_path!());
+
+struct ResNet { layers: usize }
+impl SpyRender for ResNet {
+    fn render_spy_yaml(&self) -> Option<String> {
+        Some(format!("_target_: ResNet\nlayers: {}\n", self.layers))
+    }
+}
+
+#[spy]
+fn train(model: &ResNet, epochs: usize) {
+    info!(LOGGER, "training {} epochs", epochs);
+}
+```
+
+### What you may change
+
+Internal channel or lock-free primitives, additional built-in webhook schemes under `--features alerts`, and extra format specifiers. Never break compatibility with `loggair.yaml`, archive filename patterns (`ARCHIVE_RE`), or the `Settings` public key order (`test_settings_and_config.rs`).

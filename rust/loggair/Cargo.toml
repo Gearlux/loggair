@@ -1,0 +1,51 @@
+[package]
+name = "loggair"
+version = "0.3.0"
+edition = "2021"
+rust-version = "1.80"
+authors = ["Gert Behiels"]
+description = "Modern, multiprocess-safe logging for High-Performance Computing and ML."
+readme = "README.md"
+license = "PolyForm-Noncommercial-1.0.0"
+repository = "https://github.com/Gearlux/loggair"
+keywords = ["logging", "hpc", "machine-learning", "distributed", "tracing"]
+categories = ["development-tools::debugging", "science"]
+
+[features]
+default = []
+# Optional webhook/alerting sink (`alert_urls`), mirroring Python `loggair[alerts]`.
+# Kept behind a feature flag so the base crate pulls in no HTTP/TLS stack.
+alerts = ["dep:ureq"]
+
+[[bin]]
+# Read-only installation and configuration diagnostic (`loggair` / `loggair --json`),
+# mirroring Python's `python -m loggair` and `loggair` console script.
+name = "loggair"
+path = "src/bin/loggair.rs"
+
+[dependencies]
+arc-swap = "1.7"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+crossbeam-channel = "0.5"
+flate2 = "1.0"
+indexmap = { version = "2.2", features = ["serde"] }
+log = { version = "0.4", features = ["std"] }
+loggair-macros = { version = "0.3.0", path = "../loggair-macros" }
+pin-project-lite = "0.2"
+regex = "1.10"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = { version = "1.0", features = ["preserve_order"] }
+serde_norway = "0.9"
+thiserror = "2.0"
+toml = "0.8"
+tracing = "0.1"
+tracing-core = "0.1"
+tracing-subscriber = { version = "0.3", default-features = false, features = ["std", "registry"] }
+ureq = { version = "2.10", default-features = false, features = ["tls", "json"], optional = true }
+zip = { version = "2.2", default-features = false, features = ["deflate"] }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[dev-dependencies]
+tempfile = "3.10"
