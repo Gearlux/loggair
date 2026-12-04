@@ -1,9 +1,19 @@
 # loggair — backlog
 
-Open work for this project. Cross-cutting / multi-project initiatives live in the
-workspace root `TASKS.md`. Completed items are not archived here — git history is the record.
+Open work for this project. Cross-project work lives in the workspace root `TASKS.md`. A finished entry is deleted;
+git history is the record.
 
-- [ ] **Add `tests/test_version.py`** @low @maintenance — the workspace rule "Every Package Answers `<package>.__version__`" pins `__version__ == version("<distribution>")` in every project's `tests/test_version.py`; loggair has none (`ls loggair/tests/test_version.py` → no such file; confluid, liquifai, recordstream, matrainer, navigaitor and aisland each have one). `loggair/__init__.py:12-14` already reads `version("loggair")` with the `0.0.0.dev0` fallback, and the release wheel smoke test (`.github/workflows/release.yml:54`) checks only that it is not empty or `0.0.0.dev0`.
-- [ ] **An empty `XDG_CONFIG_HOME` points the global config at `./loggair`** @low @bug — `loggair/loggair/config.py:11-12` reads `Path(os.getenv("XDG_CONFIG_HOME", "~/.config"))`, so a variable that is set but empty gives the relative directory `loggair` (measured: `get_xdg_config_dir()` → `'loggair'`) and `~/.config/loggair/config.yaml` is never read: with `retention: 3` in that file, `resolve_settings()["retention"]` is 3 with the variable unset and 5 with `XDG_CONFIG_HOME=""`. The resolver itself treats an empty environment variable as unset (`loggair/core.py:462-466`).
-- [ ] **One behaviour has no test** @low @tests — nothing asserts that `inherited=` on a plain function raises `TypeError` (`loggair/loggair/track.py:678-684`).
-- [ ] **The workspace `.env` lacks five `LOGGAIR_*` variables the code reads** @docs @small — `LOGGAIR_EAGER_ENQUEUE`, `LOGGAIR_ENQUEUE`, `LOGGAIR_RETENTION`, `LOGGAIR_ROTATION_ON_STARTUP` and `LOGGAIR_SCRIPT_NAME` (`loggair/loggair/core.py:464-515,814`, `loggair/loggair/discovery.py:58`) are documented in the settings table of `docs/configuration.md` but have no commented default in the root `.env` (workspace rule "Environment variables"). The root file is outside the project, so the doc-drift pass left it.
+- [ ] **Add `tests/test_version.py`.** The workspace rule "Every Package Answers `<package>.__version__`" pins
+  `__version__ == version("<distribution>")` in each project's `tests/test_version.py`; loggair has none
+  (`loggair/__init__.py` reads `version("loggair")` with a `0.0.0.dev0` fallback). Done: the test exists and passes.
+- [ ] **An empty `XDG_CONFIG_HOME` points the global config at `./loggair`.** `config.get_xdg_config_dir()` reads
+  `os.getenv("XDG_CONFIG_HOME", "~/.config")`, so a variable that is set but empty gives the relative folder
+  `loggair` and `~/.config/loggair/config.yaml` is not read, while the resolver treats every other empty variable
+  as unset. Done: an empty value falls back to `~/.config` in `loggair/config.py`, as `rust/loggair/src/config.rs`
+  already does, with a test.
+- [ ] **`inherited=` on a plain function has no test.** `loggair/track.py` raises `TypeError` for it; nothing in
+  `tests/test_track.py` asserts it. Done: a test asserts the error and its message.
+- [ ] **`docs/tracing.md` and `docs/architecture.md` name Confluid,** a project that depends on Loggair ("Configured
+  objects render as their configuration", "Older Confluid renders as a block…", the record "Rich parameter
+  rendering…"). Decide with the user whether the optional integration may be named in a published base library's
+  docs; if not, write "a configuration library".
