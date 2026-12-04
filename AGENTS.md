@@ -267,11 +267,11 @@ Pins (`::name`) are in `tests/test_track.py`.
 
 ## Standing user rulings
 
-- No config-file watcher: runtime control is by signal (2026-07-04).
-- `logprise` was evaluated and rejected for alerting; the reasons are in the `alerts.py` docstring (2026-07-04).
-- Distribution and import package are both `loggair` (2026-07-05).
-- Loggair starts on the first use of a logger, not on `get_logger()` (2026-10-26).
-- Rust sources live under `rust/` inside this repository (2026-12-01).
+- No config-file watcher: runtime control is by signal.
+- `logprise` was evaluated and rejected for alerting; the reasons are in the `alerts.py` docstring.
+- Distribution and import package are both `loggair`.
+- Loggair starts on the first use of a logger, not on `get_logger()`.
+- Rust sources live under `rust/` inside this repository.
 - Moving `TRAIL`'s number is a product decision: ask the user.
 
 ## Working on it
