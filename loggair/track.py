@@ -34,7 +34,7 @@ a base class (an inclusive MRO boundary) or a predicate. See
 
 Every trace line locates the DECORATED function and names its caller separately::
 
-    sonair.lightning_classifier:__init__:96 | → LightningClassifier.__init__(...) [from confluid.engine:_construct:1164]
+    mypkg.classifier:__init__:96 | → Classifier.__init__(...) [from mypkg.builder:_construct:1164]
 
 The two used to be fused into one field triple, which produced references that could
 not be opened (a line number from one file against a module name from another).
@@ -151,7 +151,7 @@ def _stamp_site(site: _Site, record: Any) -> None:
 
     All four fields together, because naming a function from one file at a line
     number from another produces a reference that cannot be opened: a real trace
-    read ``sonair.lightning_classifier:_construct:1164`` for a 159-line file whose
+    read ``mypkg.classifier:_construct:1164`` for a 159-line file whose
     ``_construct`` lives in another package entirely. The caller is not lost — the
     wrapper appends it to the MESSAGE, where it is labelled and unambiguous.
 
@@ -274,7 +274,7 @@ def _project(value: Any, depth: int = 0) -> Tuple[Any, bool]:
     Two jobs, one walk. It finds configurables nested inside CONTAINERS — a
     ``trackers: [...]`` list or a ``metrics: {...}`` dict holds them, and the
     container itself carries no marker, so a top-level check alone rendered a real
-    run's slot as ``[Target(matrainer.TensorBoardTracker, {...})]``. And it replaces
+    run's slot as ``[Target(mypkg.TensorBoardTracker, {...})]``. And it replaces
     everything Confluid cannot spell with that value's ``repr`` BEFORE the dump, so
     the dumper never reaches its ``logger.warning`` path — that warning is a true
     statement about config round-tripping and a meaningless one in a call trace.

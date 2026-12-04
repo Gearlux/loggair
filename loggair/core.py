@@ -610,7 +610,7 @@ def force_no_color() -> None:
        ``configure_logging`` returns early. Only a reload re-resolves it.
 
     Call this at import time in a process whose stderr is captured or relayed —
-    the navigaitor MCP server, the StreamStudio ComfyUI extension — ideally before
+    an MCP server, an extension running inside another program — ideally before
     the first ``get_logger``, but it self-heals via the reload if not.
     """
     os.environ.setdefault("NO_COLOR", "1")
