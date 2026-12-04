@@ -192,9 +192,9 @@ absent.
 ### Older Confluid renders as a block, not a memory address
 
 The single-line form is produced by re-reading Confluid's document as YAML.
-Confluid emitted `!class:X()` *tags* until 2026-08-11 — a form `yaml.safe_load`
-refuses — and the plain-YAML dump arrived in 0.3.0, so every release up to v0.2.0
-produces a document that cannot be re-read.
+Every Confluid release up to v0.2.0 emits `!class:X()` *tags* — a form
+`yaml.safe_load` refuses — so its document cannot be re-read; the plain-YAML dump
+arrived in 0.3.0.
 
 Loggair copes rather than pinning a floor it has no right to enforce: it probes the
 round trip once, and where it fails renders the **indented block** instead. The
