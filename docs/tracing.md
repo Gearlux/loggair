@@ -47,7 +47,7 @@ The location sees through other decorators: if something wraps your function bel
 wrapper.
 
 > **If nothing appears**, something probably configured Loggair before you did.
-> The first `get_logger()` anywhere in the process — including inside an imported
+> The first message logged anywhere in the process — including inside an imported
 > library — configures Loggair lazily, and a later plain `configure_logging(...)`
 > is a no-op by design (see
 > [Changing settings in a running process](configuration.md#changing-settings-in-a-running-process)).

@@ -371,7 +371,8 @@ without configuring anything:
 
 ```console
 $ python -m loggair
-loggair 0.2.0  (loguru 0.7.3, python 3.12.13)
+loggair 0.3.0  (loguru 0.7.3, python 3.12.13)
+platform: Linux-6.8.0-x86_64-with-glibc2.39
 process:  MainProcess (pid 64497)
 rank:     3  (from RANK)
 

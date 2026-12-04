@@ -35,7 +35,7 @@ logger.success("Model checkpoint saved!")
 The console (stderr) shows `INFO` and above:
 
 ```
-2026-10-13 12:16:29 | INFO     | loggair.core:configure_logging:942 | Loggair initialized: train.log
+2026-10-13 12:16:29 | INFO     | loggair.core:_configure:524 | Loggair initialized: train.log
 2026-10-13 12:16:29 | INFO     | __main__:<module>:5 | Starting training loop...
 2026-10-13 12:16:29 | SUCCESS  | __main__:<module>:7 | Model checkpoint saved!
 ```
@@ -43,7 +43,7 @@ The console (stderr) shows `INFO` and above:
 `./logs/train.log` keeps `DEBUG` and above, with millisecond timestamps:
 
 ```
-2026-10-13 12:16:29.221 | INFO     | loggair.core:configure_logging:942 | Loggair initialized: train.log
+2026-10-13 12:16:29.221 | INFO     | loggair.core:_configure:524 | Loggair initialized: train.log
 2026-10-13 12:16:29.222 | INFO     | __main__:<module>:5 | Starting training loop...
 2026-10-13 12:16:29.222 | DEBUG    | __main__:<module>:6 | batch_size=32 lr=0.001
 2026-10-13 12:16:29.222 | SUCCESS  | __main__:<module>:7 | Model checkpoint saved!
@@ -158,6 +158,7 @@ options, the costs, and how configured objects render as their configuration.
 ```console
 $ python -m loggair
 loggair 0.3.0  (loguru 0.7.3, python 3.13.14)
+platform: Linux-6.8.0-x86_64-with-glibc2.39
 process:  MainProcess (pid 29487)
 rank:     none detected (single-process, or rank 0 by default)
 
