@@ -1,0 +1,52 @@
+# Which Rust file follows which Python module or name. `aisland parity` reads this file and says what changed on
+# either side since the pairs were last accepted (`aisland parity --accept`, which writes parity.lock.json).
+# A pair may carry `differs = ["<an accepted difference, with its reason>"]`.
+
+watch = ["loggair"]
+
+[[pair]]
+rust = "loggair/src/alerts.rs"
+python = ["loggair.alerts"]
+
+[[pair]]
+rust = "loggair/src/config.rs"
+python = ["loggair.config"]
+
+[[pair]]
+rust = "loggair/src/context.rs"
+python = ["loggair.context"]
+
+[[pair]]
+rust = "loggair/src/core.rs"
+python = ["loggair.core"]
+
+[[pair]]
+rust = "loggair/src/discovery.rs"
+python = ["loggair.discovery"]
+
+[[pair]]
+rust = "loggair/src/intercept.rs"
+python = ["loggair.intercept"]
+
+[[pair]]
+rust = "loggair/src/rotation.rs"
+python = ["loggair.rotation"]
+
+[[pair]]
+rust = "loggair/src/settings.rs"
+python = ["loggair.settings"]
+
+[[pair]]
+rust = "loggair/src/signals.rs"
+python = ["loggair.signals"]
+
+[[pair]]
+rust = ["loggair/src/track.rs", "loggair-macros/src/lib.rs"]
+python = ["loggair.track"]
+
+[[pair]]
+rust = "loggair/src/bin/loggair.rs"
+python = ["loggair.__main__"]
+
+[python_only]
+"loggair.null_logger" = "no Rust file follows it"

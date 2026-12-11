@@ -1,0 +1,295 @@
+{
+  "pairs": {
+    "loggair/src/alerts.rs": {
+      "commit": "11356e532cded1f00887235aafffe8d36c39c46c",
+      "python": {
+        "loggair.alerts": {
+          "code": "3965c566993ea224",
+          "file": "loggair/alerts.py",
+          "surface": {
+            "loggair.alerts:AlertDispatcher": "class AlertDispatcher",
+            "loggair.alerts:AlertDispatcher.__init__": "(self, urls: List[str], script_name: str, throttle: float) -> None",
+            "loggair.alerts:AlertDispatcher.flush": "(self, timeout: float=5.0) -> bool",
+            "loggair.alerts:AlertDispatcher.stop": "(self, timeout: float=5.0) -> None",
+            "loggair.alerts:AlertDispatcher.submit": "(self, text: str, level_name: str, level_no: int) -> None",
+            "loggair.alerts:build_apprise": "(urls: List[str]) -> Any"
+          }
+        }
+      },
+      "rust": {
+        "loggair/src/alerts.rs": "235b9d7f46382022"
+      }
+    },
+    "loggair/src/bin/loggair.rs": {
+      "commit": "11356e532cded1f00887235aafffe8d36c39c46c",
+      "python": {
+        "loggair.__main__": {
+          "code": "090a40f3e5865846",
+          "file": "loggair/__main__.py",
+          "surface": {
+            "loggair.__main__:main": "(argv: Optional[List[str]]=None) -> int"
+          }
+        }
+      },
+      "rust": {
+        "loggair/src/bin/loggair.rs": "e3b00ea7cd69c00a"
+      }
+    },
+    "loggair/src/config.rs": {
+      "commit": "11356e532cded1f00887235aafffe8d36c39c46c",
+      "python": {
+        "loggair.config": {
+          "code": "7858cdb17c9dca3c",
+          "file": "loggair/config.py",
+          "surface": {
+            "loggair.config:config_file_candidates": "() -> List[Path]",
+            "loggair.config:get_xdg_config_dir": "() -> Path",
+            "loggair.config:load_config": "() -> Dict[str, Any]"
+          }
+        }
+      },
+      "rust": {
+        "loggair/src/config.rs": "9f3fbc9ac645394f"
+      }
+    },
+    "loggair/src/context.rs": {
+      "commit": "11356e532cded1f00887235aafffe8d36c39c46c",
+      "python": {
+        "loggair.context": {
+          "code": "39804fd22d0ffc49",
+          "file": "loggair/context.py",
+          "surface": {
+            "loggair.context:clear_context": "(*names: str) -> None",
+            "loggair.context:context": "@contextmanager (**fields: Any) -> Iterator[None]",
+            "loggair.context:context_snapshot": "() -> Tuple[Dict[str, Any], str]",
+            "loggair.context:get_context": "() -> Dict[str, Any]",
+            "loggair.context:set_context": "(**fields: Any) -> None"
+          }
+        }
+      },
+      "rust": {
+        "loggair/src/context.rs": "835f0003df4a49d0"
+      }
+    },
+    "loggair/src/core.rs": {
+      "commit": "11356e532cded1f00887235aafffe8d36c39c46c",
+      "python": {
+        "loggair.core": {
+          "code": "6092a3c16c576917",
+          "file": "loggair/core.py",
+          "surface": {
+            "loggair.core:LoggingState": "class LoggingState",
+            "loggair.core:LoggingState.alert_dispatcher": ": Optional[AlertDispatcher] = None",
+            "loggair.core:LoggingState.alert_sink_id": ": Optional[int] = None",
+            "loggair.core:LoggingState.configured": ": bool = False",
+            "loggair.core:LoggingState.console_sink_id": ": Optional[int] = None",
+            "loggair.core:LoggingState.debug_active": ": bool = False",
+            "loggair.core:LoggingState.enqueue_active": ": bool = False",
+            "loggair.core:LoggingState.enqueue_requested": ": bool = False",
+            "loggair.core:LoggingState.file_sink_id": ": Optional[int] = None",
+            "loggair.core:LoggingState.file_sink_params": ": Optional[dict] = None",
+            "loggair.core:LoggingState.generation": ": int = 0",
+            "loggair.core:LoggingState.last_kwargs": ": Dict[str, Any] = {}",
+            "loggair.core:LoggingState.last_signal_thread": ": Optional[threading.Thread] = None",
+            "loggair.core:LoggingState.log_file": ": Optional[Path] = None",
+            "loggair.core:LoggingState.module_rules": ": List['ModuleLevelRule'] = []",
+            "loggair.core:LoggingState.pre_debug_kwargs": ": Optional[Dict[str, Any]] = None",
+            "loggair.core:LoggingState.reset": "@classmethod (cls) -> None",
+            "loggair.core:LoggingState.settings": ": Optional[Settings] = None",
+            "loggair.core:LoggingState.signal_originals": ": Dict[int, Any] = {}",
+            "loggair.core:configure_logging": "(*, force: bool=False, **overrides: Unpack[Overrides]) -> None",
+            "loggair.core:effective_level_no": "(name: Optional[str]=None) -> int",
+            "loggair.core:force_no_color": "() -> None",
+            "loggair.core:get_active_config": "() -> Dict[str, Any]",
+            "loggair.core:get_logger": "(name: Optional[str]=None) -> 'Logger'",
+            "loggair.core:is_configured": "() -> bool",
+            "loggair.core:reconfigure": "(**overrides: Unpack[Overrides]) -> None",
+            "loggair.core:reset_logging": "() -> None",
+            "loggair.core:resolve_settings": "(**overrides: Unpack[Overrides]) -> Settings",
+            "loggair.core:shutdown_logging": "() -> None"
+          }
+        }
+      },
+      "rust": {
+        "loggair/src/core.rs": "981d4429f338700c"
+      }
+    },
+    "loggair/src/discovery.rs": {
+      "commit": "11356e532cded1f00887235aafffe8d36c39c46c",
+      "python": {
+        "loggair.discovery": {
+          "code": "c110d3b0fb30b13e",
+          "file": "loggair/discovery.py",
+          "surface": {
+            "loggair.discovery:detect_rank": "() -> Tuple[Optional[int], Optional[str]]",
+            "loggair.discovery:determine_script_name": "(explicit: Optional[str]=None) -> str",
+            "loggair.discovery:get_rank": "@lru_cache(maxsize=1) () -> Optional[int]"
+          }
+        }
+      },
+      "rust": {
+        "loggair/src/discovery.rs": "2b148e7b09f806c7"
+      }
+    },
+    "loggair/src/intercept.rs": {
+      "commit": "11356e532cded1f00887235aafffe8d36c39c46c",
+      "python": {
+        "loggair.intercept": {
+          "code": "dc455487041e4255",
+          "file": "loggair/intercept.py",
+          "surface": {
+            "loggair.intercept:InterceptHandler": "class InterceptHandler(logging.Handler)",
+            "loggair.intercept:InterceptHandler.emit": "(self, record: logging.LogRecord) -> None",
+            "loggair.intercept:redirect_warnings": "(message: Union[Warning, str], category: type[Warning], filename: str, lineno: int, file: Optional[Any]=None, line: Optional[Any]=None) -> None",
+            "loggair.intercept:setup_interception": "(module_level_prefixes: Iterable[str]=(), mode: str='full', exclude: Iterable[str]=(), capture_warnings: bool=True) -> None",
+            "loggair.intercept:teardown_interception": "() -> None"
+          }
+        }
+      },
+      "rust": {
+        "loggair/src/intercept.rs": "3ef86df63d91a7b9"
+      }
+    },
+    "loggair/src/rotation.rs": {
+      "commit": "11356e532cded1f00887235aafffe8d36c39c46c",
+      "python": {
+        "loggair.rotation": {
+          "code": "ec2f604334143a85",
+          "file": "loggair/rotation.py",
+          "surface": {}
+        }
+      },
+      "rust": {
+        "loggair/src/rotation.rs": "6d869a2b875155df"
+      }
+    },
+    "loggair/src/settings.rs": {
+      "commit": "11356e532cded1f00887235aafffe8d36c39c46c",
+      "python": {
+        "loggair.settings": {
+          "code": "ca36e5aec426ff00",
+          "file": "loggair/settings.py",
+          "surface": {
+            "loggair.settings:Compiled": "@dataclass(frozen=True) class Compiled",
+            "loggair.settings:Compiled.console_no": ": int",
+            "loggair.settings:Compiled.file_no": ": int",
+            "loggair.settings:Compiled.log_dir_path": ": Path",
+            "loggair.settings:Compiled.log_file_path": ": Path",
+            "loggair.settings:Compiled.module_rules": ": List[ModuleLevelRule]",
+            "loggair.settings:Compiled.settings": ": Settings",
+            "loggair.settings:Compiled.worker_suffix": ": str",
+            "loggair.settings:ModuleLevelRule": "@dataclass(frozen=True) class ModuleLevelRule",
+            "loggair.settings:ModuleLevelRule.console_no": ": Optional[int]",
+            "loggair.settings:ModuleLevelRule.file_no": ": Optional[int]",
+            "loggair.settings:ModuleLevelRule.prefix": ": str",
+            "loggair.settings:ModuleLevelRule.workers_only": ": bool",
+            "loggair.settings:Overrides": "class Overrides(TypedDict, total=False)",
+            "loggair.settings:Overrides.alert_level": ": Optional[str]",
+            "loggair.settings:Overrides.alert_throttle": ": Optional[float]",
+            "loggair.settings:Overrides.alert_urls": ": Optional[Union[str, List[str]]]",
+            "loggair.settings:Overrides.capture_warnings": ": Optional[bool]",
+            "loggair.settings:Overrides.colorize": ": Optional[bool]",
+            "loggair.settings:Overrides.compression": ": Optional[CompressionFormat]",
+            "loggair.settings:Overrides.console_format": ": Optional[str]",
+            "loggair.settings:Overrides.console_level": ": Optional[str]",
+            "loggair.settings:Overrides.debug_signal": ": Optional[str]",
+            "loggair.settings:Overrides.enqueue": ": Optional[bool]",
+            "loggair.settings:Overrides.file_format": ": Optional[str]",
+            "loggair.settings:Overrides.file_level": ": Optional[str]",
+            "loggair.settings:Overrides.intercept": ": Optional[str]",
+            "loggair.settings:Overrides.intercept_exclude": ": Optional[Union[str, List[str]]]",
+            "loggair.settings:Overrides.log_dir": ": Optional[Union[str, Path]]",
+            "loggair.settings:Overrides.reload_signal": ": Optional[str]",
+            "loggair.settings:Overrides.retention": ": Optional[int]",
+            "loggair.settings:Overrides.rotation": ": Optional[str]",
+            "loggair.settings:Overrides.rotation_on_startup": ": Optional[bool]",
+            "loggair.settings:Overrides.script_name": ": Optional[str]",
+            "loggair.settings:Overrides.serialize": ": Optional[bool]",
+            "loggair.settings:Overrides.worker_files": ": Optional[bool]",
+            "loggair.settings:Settings": "@dataclass(frozen=True, kw_only=True) class Settings",
+            "loggair.settings:Settings.alert_level": ": str = field(metadata=spec('ERROR', env='LOGGAIR_ALERT_LEVEL', coerce=as_level))",
+            "loggair.settings:Settings.alert_throttle": ": float = field(metadata=spec(60.0, env='LOGGAIR_ALERT_THROTTLE', coerce=as_float))",
+            "loggair.settings:Settings.alert_urls": ": List[str] = field(metadata=spec(None, env='LOGGAIR_ALERT_URLS', coerce=as_csv_list, secret=True))",
+            "loggair.settings:Settings.capture_warnings": ": bool = field(metadata=spec(True, env='LOGGAIR_CAPTURE_WARNINGS', coerce=as_bool))",
+            "loggair.settings:Settings.colorize": ": Optional[bool] = field(metadata=spec(None, env=None, coerce=as_is, config=False))",
+            "loggair.settings:Settings.compression": ": Optional[CompressionFormat] = field(metadata=spec(None, env='LOGGAIR_COMPRESSION', coerce=as_compression))",
+            "loggair.settings:Settings.console_format": ": str = field(metadata=spec(DEFAULT_CONSOLE_FORMAT, env='LOGGAIR_CONSOLE_FORMAT', coerce=as_str))",
+            "loggair.settings:Settings.console_level": ": str = field(metadata=spec('INFO', env='LOGGAIR_CONSOLE_LEVEL', coerce=as_level))",
+            "loggair.settings:Settings.debug_signal": ": Optional[str] = field(metadata=spec(None, env='LOGGAIR_DEBUG_SIGNAL', coerce=as_signal))",
+            "loggair.settings:Settings.enqueue": ": bool = field(metadata=spec(False, env='LOGGAIR_ENQUEUE', coerce=as_bool))",
+            "loggair.settings:Settings.file_format": ": str = field(metadata=spec(DEFAULT_FILE_FORMAT, env='LOGGAIR_FILE_FORMAT', coerce=as_str))",
+            "loggair.settings:Settings.file_level": ": str = field(metadata=spec('DEBUG', env='LOGGAIR_FILE_LEVEL', coerce=as_level))",
+            "loggair.settings:Settings.intercept": ": InterceptMode = field(metadata=spec('full', env='LOGGAIR_INTERCEPT', coerce=as_intercept))",
+            "loggair.settings:Settings.intercept_exclude": ": List[str] = field(metadata=spec(None, env='LOGGAIR_INTERCEPT_EXCLUDE', coerce=as_csv_list))",
+            "loggair.settings:Settings.is_main_process": ": bool = field(metadata=DERIVED)",
+            "loggair.settings:Settings.log_dir": ": str = field(metadata=spec('./logs', env='LOGGAIR_DIR', coerce=as_str))",
+            "loggair.settings:Settings.log_file": ": str = field(metadata=DERIVED)",
+            "loggair.settings:Settings.module_levels": ": Dict[str, Dict[str, Any]] = field(metadata=documented({}, env=None))",
+            "loggair.settings:Settings.rank": ": Optional[int] = field(metadata=DERIVED)",
+            "loggair.settings:Settings.reload_signal": ": Optional[str] = field(metadata=spec(None, env='LOGGAIR_RELOAD_SIGNAL', coerce=as_signal))",
+            "loggair.settings:Settings.retention": ": int = field(metadata=spec(5, env='LOGGAIR_RETENTION', coerce=as_int))",
+            "loggair.settings:Settings.rotation": ": Optional[str] = field(metadata=spec(None, env='LOGGAIR_ROTATION', coerce=as_optional_str))",
+            "loggair.settings:Settings.rotation_on_startup": ": bool = field(metadata=spec(True, env='LOGGAIR_ROTATION_ON_STARTUP', coerce=as_bool))",
+            "loggair.settings:Settings.script_name": ": str = field(metadata=spec(None, env='LOGGAIR_SCRIPT_NAME', coerce=as_optional_str))",
+            "loggair.settings:Settings.serialize": ": bool = field(metadata=spec(False, env='LOGGAIR_SERIALIZE', coerce=as_bool))",
+            "loggair.settings:Settings.to_dict": "(self) -> Dict[str, Any]",
+            "loggair.settings:Settings.worker_files": ": bool = field(metadata=spec(False, env='LOGGAIR_WORKER_FILES', coerce=as_bool))",
+            "loggair.settings:Spec": "@dataclass(frozen=True) class Spec",
+            "loggair.settings:Spec.coerce": ": Coerce",
+            "loggair.settings:Spec.config": ": bool = True",
+            "loggair.settings:Spec.default": ": Any",
+            "loggair.settings:Spec.env": ": Optional[str]",
+            "loggair.settings:as_bool": "(value: Any, name: str) -> bool",
+            "loggair.settings:as_compression": "(value: Any, name: str) -> Optional[str]",
+            "loggair.settings:as_csv_list": "(value: Any, name: str) -> List[str]",
+            "loggair.settings:as_float": "(value: Any, name: str) -> float",
+            "loggair.settings:as_int": "(value: Any, name: str) -> int",
+            "loggair.settings:as_intercept": "(value: Any, name: str) -> str",
+            "loggair.settings:as_is": "(value: Any, name: str) -> Any",
+            "loggair.settings:as_level": "(value: Any, name: str) -> str",
+            "loggair.settings:as_optional_str": "(value: Any, name: str) -> Optional[str]",
+            "loggair.settings:as_signal": "(value: Any, name: str) -> Any",
+            "loggair.settings:as_str": "(value: Any, name: str) -> str",
+            "loggair.settings:documented": "(default: Any, *, env: Optional[str]) -> Mapping[str, Any]",
+            "loggair.settings:documented_settings": "() -> Dict[str, Spec]",
+            "loggair.settings:resolve": "(overrides: Mapping[str, Any]) -> Compiled",
+            "loggair.settings:spec": "(default: Any, *, env: Optional[str], coerce: Coerce, config: bool=True, secret: bool=False) -> Mapping[str, Any]"
+          }
+        }
+      },
+      "rust": {
+        "loggair/src/settings.rs": "e77c4e61ab504521"
+      }
+    },
+    "loggair/src/signals.rs": {
+      "commit": "11356e532cded1f00887235aafffe8d36c39c46c",
+      "python": {
+        "loggair.signals": {
+          "code": "ea40f374511abf1d",
+          "file": "loggair/signals.py",
+          "surface": {}
+        }
+      },
+      "rust": {
+        "loggair/src/signals.rs": "98836d732358f71d"
+      }
+    },
+    "loggair/src/track.rs, loggair-macros/src/lib.rs": {
+      "commit": "11356e532cded1f00887235aafffe8d36c39c46c",
+      "python": {
+        "loggair.track": {
+          "code": "55d41cf56b420fd4",
+          "file": "loggair/track.py",
+          "surface": {
+            "loggair.track:spy": "(target: Optional[Any]=None, *, level: str=TRAIL, timing: bool=True, cap: Optional[int]=None, multiline: bool=False, inherited: InheritedArg=False) -> Any",
+            "loggair.track:track": "(target: Optional[Any]=None, *, level: str=TRAIL, timing: bool=True, inherited: InheritedArg=False) -> Any"
+          }
+        }
+      },
+      "rust": {
+        "loggair-macros/src/lib.rs": "e03611902b0023b8",
+        "loggair/src/track.rs": "3281f07228b19930"
+      }
+    }
+  }
+}
