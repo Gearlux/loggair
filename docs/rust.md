@@ -140,3 +140,11 @@ Prints resolved settings, detected distributed rank, and config-file discovery
 with `alert_urls` masked (`scheme://****`), without creating directories or rotating
 files. Runnable examples live in `rust/loggair/examples/mp_demo.rs` and
 `rust/loggair/examples/track_demo.rs`.
+
+## Following the Python package
+
+`rust/parity.toml` lists which Rust file follows which Python module or name, and which Python modules have no Rust
+file. `aisland parity` reads it and says what changed on either side since the pairs were last accepted: a Python
+signature, default or public name, a changed body with its commits, or the Rust file. After bringing a pair together
+again, record it with `aisland parity --accept --pair <rust file>` and commit `rust/parity.lock.json` with the
+change. A new Rust file gets its pair in the ledger in the same change.
