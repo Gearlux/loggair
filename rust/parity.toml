@@ -7,6 +7,9 @@ watch = ["loggair"]
 [[pair]]
 rust = "loggair/src/alerts.rs"
 python = ["loggair.alerts"]
+differs = [
+    "build_apprise is not there: an alert goes to a transport registered by URL scheme (register_alert_scheme), the crate links no notification library",
+]
 
 [[pair]]
 rust = "loggair/src/config.rs"
@@ -19,6 +22,9 @@ python = ["loggair.context"]
 [[pair]]
 rust = "loggair/src/core.rs"
 python = ["loggair.core"]
+differs = [
+    "LoggingState is not public: the sinks and signal handlers are held in the crate's own state",
+]
 
 [[pair]]
 rust = "loggair/src/discovery.rs"
@@ -27,6 +33,9 @@ python = ["loggair.discovery"]
 [[pair]]
 rust = "loggair/src/intercept.rs"
 python = ["loggair.intercept"]
+differs = [
+    "InterceptHandler and redirect_warnings are not there: the crate takes in the `log` and `tracing` crates' records, and a warning is sent with emit_warning",
+]
 
 [[pair]]
 rust = "loggair/src/rotation.rs"
@@ -35,6 +44,10 @@ python = ["loggair.rotation"]
 [[pair]]
 rust = "loggair/src/settings.rs"
 python = ["loggair.settings"]
+differs = [
+    "the as_* readers are not public: Overrides::from_dynamic_map reads a value by its setting's Spec",
+    "Settings.to_dict is Settings::to_map",
+]
 
 [[pair]]
 rust = "loggair/src/signals.rs"

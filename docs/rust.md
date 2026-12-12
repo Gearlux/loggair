@@ -141,6 +141,16 @@ with `alert_urls` masked (`scheme://****`), without creating directories or rota
 files. Runnable examples live in `rust/loggair/examples/mp_demo.rs` and
 `rust/loggair/examples/track_demo.rs`.
 
+## Where it differs from Python
+
+| | Python | Rust |
+|---|---|---|
+| where an alert goes | apprise, built by `build_apprise` | a transport registered by URL scheme (`register_alert_scheme`); the crate links no notification library |
+| what is taken in from other loggers | the standard `logging` module (`InterceptHandler`) and `warnings` (`redirect_warnings`) | the `log` and `tracing` crates' records; a warning is sent with `emit_warning` |
+| reading one setting | the public `as_*` readers of `loggair.settings` | `Overrides::from_dynamic_map`, by the setting's `Spec`; no reader is public |
+| the settings as a map | `Settings.to_dict()` | `Settings::to_map()` |
+| the logging state | the public `LoggingState` | the crate's own, not public |
+
 ## Following the Python package
 
 `rust/parity.toml` lists which Rust file follows which Python module or name, and which Python modules have no Rust
