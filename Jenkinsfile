@@ -19,6 +19,7 @@ pipeline {
         VENV_PATH = "${WORKSPACE}/.venv"
         VENV_BIN = "${VENV_PATH}/bin"
         FORCE_JAVASCRIPT_ACTIONS_TO_NODE24 = 'true'
+        PYTHONUTF8 = '1'
     }
 
     stages {
