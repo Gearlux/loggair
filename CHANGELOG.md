@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **The wheel on PyPI tells a coding agent how to use loggair.** It carries the README and the docs pages as an agent
+  skill, at `loggair/.agents/skills/loggair/` in the installed package.
+
 ## [0.3.0] - 2026-11-26
 
 ### Changed
